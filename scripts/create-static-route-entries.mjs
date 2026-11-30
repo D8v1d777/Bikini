@@ -2,7 +2,26 @@ import { access, copyFile, mkdir } from 'node:fs/promises';
 import { dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const DEFAULT_ROUTES = ['campaign'];
+const DEFAULT_ROUTES = [
+  'campaign',
+  'collections',
+  'collections/monolith',
+  'collections/lumen',
+  'collections/strata',
+  'product/monolith-one',
+  'product/monolith-two',
+  'product/monolith-three',
+  'product/lumen-one',
+  'product/lumen-two',
+  'product/lumen-three',
+  'product/strata-one',
+  'product/strata-two',
+  'product/strata-three',
+  'about',
+  'journal',
+  'wishlist',
+  'checkout',
+];
 
 export async function createStaticRouteEntries({
   distDir = resolve(process.cwd(), 'dist'),

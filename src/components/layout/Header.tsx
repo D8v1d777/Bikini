@@ -17,6 +17,7 @@ export function Header() {
   const { items: wishlistItems } = useWishlist();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const heroOverlay = location.pathname === '/' && !scrolled;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -27,7 +28,7 @@ export function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-pearl-50/95 backdrop-blur-md border-b border-sand-200' : 'bg-transparent'
+        scrolled ? 'bg-pearl-50/95 backdrop-blur-md border-b border-sand-200' : heroOverlay ? 'bg-transparent' : 'bg-transparent'
       }`}
       role="banner"
     >
@@ -35,7 +36,7 @@ export function Header() {
         <div className="flex items-center justify-between">
           <Link
             to="/"
-            className="font-display text-2xl font-medium text-sand-900 tracking-tight hover:opacity-80 transition-opacity"
+            className={`font-display text-2xl font-medium tracking-[0.28em] hover:opacity-80 transition-opacity ${heroOverlay ? 'text-white' : 'text-sand-900'}`}
             aria-label="SOLUN - Home"
           >
             SOLUN
@@ -47,7 +48,7 @@ export function Header() {
                 key={item.path}
                 to={item.path}
                 className={`text-sm font-medium tracking-wider uppercase transition-colors ${
-                  location.pathname === item.path
+                  heroOverlay ? 'text-white/90 hover:text-white' : location.pathname === item.path
                     ? 'text-sand-900'
                     : 'text-sand-600 hover:text-sand-900'
                 }`}
@@ -60,7 +61,7 @@ export function Header() {
           <div className="flex items-center gap-4">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="relative p-2 text-sand-600 hover:text-sand-900 transition-colors md:hidden"
+              className={`relative p-2 transition-colors md:hidden ${heroOverlay ? 'text-white hover:text-white/75' : 'text-sand-600 hover:text-sand-900'}`}
               aria-label="Open menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -75,7 +76,7 @@ export function Header() {
 
             <Link
               to="/wishlist"
-              className="relative p-2 text-sand-600 hover:text-sand-900 transition-colors"
+              className={`relative p-2 transition-colors ${heroOverlay ? 'text-white hover:text-white/75' : 'text-sand-600 hover:text-sand-900'}`}
               aria-label={`Wishlist, ${wishlistItems.length} items`}
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -109,14 +110,14 @@ export function Header() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden mt-6 pt-6 border-t border-sand-200 animate-slide-down">
+          <div className={`md:hidden mt-6 pt-6 border-t animate-slide-down ${heroOverlay ? 'border-white/30' : 'border-sand-200'}`}>
             <div className="flex flex-col gap-4">
               {NAV_ITEMS.map(item => (
                 <Link
                   key={item.path}
                   to={item.path}
                   className={`text-base font-medium tracking-wider uppercase py-2 ${
-                    location.pathname === item.path ? 'text-sand-900' : 'text-sand-600'
+                    heroOverlay ? 'text-white' : location.pathname === item.path ? 'text-sand-900' : 'text-sand-600'
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >

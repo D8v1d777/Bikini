@@ -134,3 +134,79 @@ body {
     font-family: var(--font-mono);
   }
 }
+
+
+/* SOLUN cinematic campaign hero */
+.solun-cinematic-hero {
+  isolation: isolate;
+  background: #7896b4;
+  color: #fff;
+}
+.solun-hero-video {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: saturate(.88) contrast(1.035);
+}
+.solun-hero-video-mobile {
+  display: none;
+}
+.solun-hero-poster {
+  z-index: -1;
+  object-position: center 42%;
+  filter: saturate(.9) contrast(1.02);
+}
+.solun-hero-shade {
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(20,35,51,.34) 0%, rgba(20,35,51,.13) 39%, rgba(20,35,51,0) 70%),
+              linear-gradient(0deg, rgba(14,28,39,.2) 0%, transparent 26%, transparent 78%, rgba(14,28,39,.08) 100%);
+}
+.solun-hero-title {
+  text-shadow: 0 1px 24px rgba(15,28,40,.08);
+}
+.solun-hero-cta:focus-visible,
+.solun-sound-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+.solun-sound-toggle {
+  background: rgba(20,35,51,.12);
+  backdrop-filter: blur(8px);
+  padding: 7px 9px;
+  border-radius: 999px;
+}
+@media (max-width: 767px) {
+  .solun-cinematic-hero {
+    min-height: 720px;
+    height: 100svh;
+    max-height: 920px;
+  }
+  .solun-hero-video-desktop {
+    display: none;
+  }
+  .solun-hero-video-mobile {
+    display: block;
+    object-position: center 34%;
+  }
+  .solun-hero-shade {
+    background: linear-gradient(90deg, rgba(15,31,45,.28), rgba(15,31,45,.05) 90%),
+                linear-gradient(0deg, rgba(12,25,35,.3), transparent 34%, rgba(12,25,35,.08));
+  }
+  .solun-hero-title {
+    max-width: 8ch;
+    font-size: clamp(4.1rem, 17vw, 6.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solun-hero-video {
+    display: none !important;
+  }
+  .solun-hero-poster {
+    display: block;
+  }
+  .solun-hero-cta *,
+  .solun-sound-toggle {
+    transition: none !important;
+  }
+}

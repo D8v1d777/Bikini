@@ -62,3 +62,24 @@ The branch already contains earlier campaign files. Review them individually bef
 - [ ] Responsive crops work at desktop and mobile aspect ratios.
 - [ ] Website references only verified individual asset paths.
 - [ ] No changes to `main`; no merge until visual review and checks pass.
+
+
+## Campaign Archive slot map (2026-11-30)
+
+The second-page campaign archive lives at `/campaign`. Keep it additive; do not compress its sections into the homepage or replace the existing storefront.
+
+The page's nine reserved campaign image slots are tracked in `src/data/campaign-assets.json` and rendered by `src/components/media/CampaignImageSlot.tsx`. The manifest is the source of truth for each stable key, target path, crop ratio and alt text:
+
+- `campaign-hero-01`
+- `monolith-editorial-01`
+- `monolith-detail-01`
+- `lumen-editorial-01`
+- `lumen-detail-01`
+- `strata-editorial-01`
+- `strata-detail-01`
+- `cast-study-01`
+- `atelier-process-01`
+
+All are intentionally `reserved` with `imageSrc: null` until their individual final images pass manual review. When an image is approved, save it at the manifest's existing `path`, then change only that record to `status: "ready"` and set `imageSrc` to that path. Do not rename the stable key or route slot. The component deliberately avoids rendering a nonexistent image URL while the asset is reserved.
+
+Page 2 also uses React Bits `ShinyText` and the verified catalog `LiquidButton` component. Keep motion restrained and preserve reduced-motion behaviour. 21st.dev component retrieval is a separate optional source and requires its connected MCP/API-key setup; do not claim a component was installed unless its source has actually been retrieved and verified.

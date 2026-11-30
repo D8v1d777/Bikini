@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/Button.tsx';
 import { COLLECTIONS, getFeaturedProducts, BRAND_NAME, BRAND_TAGLINE } from '../data/brand.ts';
@@ -54,65 +55,105 @@ const CAMPAIGN_STUDIES = [
 
 export function Home() {
   const featuredProducts = getFeaturedProducts().slice(0, 3);
+  const soundtrackRef = useRef<HTMLAudioElement>(null);
+  const waterRef = useRef<HTMLAudioElement>(null);
+  const [soundOn, setSoundOn] = useState(false);
+
+  const toggleSound = async () => {
+    const soundtrack = soundtrackRef.current;
+    const water = waterRef.current;
+    if (!soundtrack || !water) return;
+
+    if (soundOn) {
+      soundtrack.pause();
+      water.pause();
+      setSoundOn(false);
+      return;
+    }
+
+    try {
+      await Promise.all([soundtrack.play(), water.play()]);
+      setSoundOn(true);
+    } catch {
+      soundtrack.pause();
+      water.pause();
+      setSoundOn(false);
+    }
+  };
 
   return (
-    <div className="min-h-screen">
-      {/* Hero Carousel */}
-      <section className="relative h-screen min-h-[700px] flex items-center" aria-label="Hero carousel">
-        <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-          <img
-            className="solun-hero-poster absolute inset-0 w-full h-full object-cover"
-            src="/images/campaign/solun/hero-pool-closeup.jpg"
-            alt=""
-          />
-          <video
-            className="solun-hero-media absolute inset-0 w-full h-full object-cover"
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster="/images/campaign/solun/hero-pool-closeup.jpg"
-            aria-label="SOLUN cinematic campaign film"
-          >
-            <source src="/images/campaign/solun/solun-background-film.mp4" type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-r from-abyss-950/60 via-transparent to-transparent" />
-        </div>
+    <div className="min-h-screen -mt-20">
+      <section className="solun-cinematic-hero relative min-h-[680px] h-[100svh] max-h-[1100px] flex items-center overflow-hidden" aria-label="SOLUN — Shaped by Nature">
+        <img
+          className="solun-hero-poster absolute inset-0 h-full w-full object-cover"
+          src="/images/campaign/solun/hero-coastal-green.webp"
+          alt=""
+          fetchPriority="high"
+        />
+        <video
+          className="solun-hero-video solun-hero-video-desktop absolute inset-0 h-full w-full object-cover"
+          autoPlay loop muted playsInline preload="metadata"
+          poster="/images/campaign/solun/hero-coastal-green.webp"
+          aria-hidden="true"
+        >
+          <source src="https://raw.githubusercontent.com/D8v1d777/Bikini/solun/manus-media-assets/public/media/manus/solun-hero-loop.mp4" type="video/mp4" />
+        </video>
+        <video
+          className="solun-hero-video solun-hero-video-mobile absolute inset-0 h-full w-full object-cover"
+          autoPlay loop muted playsInline preload="metadata"
+          poster="/images/campaign/solun/hero-coastal-green.webp"
+          aria-hidden="true"
+        >
+          <source src="https://raw.githubusercontent.com/D8v1d777/Bikini/solun/manus-media-assets/public/media/manus/solun-hero-mobile.mp4" type="video/mp4" />
+        </video>
+        <div className="solun-hero-shade absolute inset-0" aria-hidden="true" />
 
-        <div className="relative max-w-7xl mx-auto px-6 py-20 w-full z-10">
-          <div className="max-w-3xl">
-            <p className="font-mono text-sm tracking-widest uppercase text-pearl-100/80 mb-4">
-              {BRAND_NAME} — {BRAND_TAGLINE}
-            </p>
-            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-medium text-pearl-50 leading-[1.05] tracking-tight text-balance">
-              {HERO_SLIDES[0].headline}
-            </h1>
-            <p className="text-pearl-200/90 text-lg md:text-xl mt-6 max-w-md leading-relaxed">
-              {HERO_SLIDES[0].subtext}
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link to={HERO_SLIDES[0].href}>
-                <Button size="lg">
-                  {HERO_SLIDES[0].cta}
-                </Button>
-              </Link>
-              <Link to="/collections" className="flex items-center gap-2 text-pearl-50 hover:text-pearl-200 transition-colors font-medium px-6 py-3 border border-pearl-50/30 rounded-md hover:border-pearl-50/50">
-                View All Collections
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </Link>
+        <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 pt-20 pb-24">
+          <div className="max-w-[690px]">
+            <div className="flex items-center gap-5 mb-7">
+              <p className="font-mono text-[10px] sm:text-xs tracking-[0.42em] uppercase text-white/85 whitespace-nowrap">ARCHITECTURAL SWIMWEAR</p>
+              <span className="h-px w-24 sm:w-56 bg-white/65" />
             </div>
+            <h1 className="solun-hero-title font-display text-[clamp(4.2rem,9vw,8.8rem)] leading-[0.82] tracking-[-0.055em] text-white uppercase">
+              SHAPED BY
+              <span className="block italic font-normal tracking-[-0.065em] mt-3">NATURE</span>
+            </h1>
+            <p className="mt-8 max-w-[360px] text-sm sm:text-base leading-relaxed text-white/85">
+              Modern swimwear designed for movement, inspired by the natural world.
+            </p>
+            <Link to="/collections" className="solun-hero-cta inline-flex items-center gap-6 mt-10 text-white group">
+              <span className="w-16 h-16 rounded-full border border-white/75 flex items-center justify-center transition-all duration-300 group-hover:bg-white group-hover:text-sand-900">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+                  <path d="M4 12h15M13 5l7 7-7 7" />
+                </svg>
+              </span>
+              <span className="font-mono text-[10px] tracking-[0.34em] uppercase">Explore collections</span>
+            </Link>
           </div>
         </div>
 
-        {/* Scroll indicator */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce-subtle" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-pearl-50/60">
-            <path d="M12 5v14M19 12l-7 7-7-7" />
-          </svg>
+        <div className="absolute bottom-8 left-6 sm:left-10 lg:left-14 z-10 flex items-center gap-5 text-white/80">
+          <span className="font-mono text-[10px] tracking-[0.35em] uppercase">SOLUN / 2026</span>
+          <span className="w-24 sm:w-64 h-px bg-white/55" />
         </div>
+        <button
+          type="button"
+          onClick={toggleSound}
+          className="solun-sound-toggle absolute bottom-7 right-6 sm:right-10 lg:right-14 z-20 inline-flex items-center gap-3 text-white/90 hover:text-white transition-colors"
+          aria-label={soundOn ? 'Turn campaign sound off' : 'Turn campaign sound on'}
+          aria-pressed={soundOn}
+        >
+          <span className="font-mono text-[9px] tracking-[0.28em] uppercase">{soundOn ? 'Sound on' : 'Sound off'}</span>
+          <span className="w-9 h-9 rounded-full border border-white/65 flex items-center justify-center">
+            {soundOn ? (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 10v4h4l5 4V6l-5 4H3Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg>
+            ) : (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 10v4h4l5 4V6l-5 4H3Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+            )}
+          </span>
+        </button>
+        <audio ref={soundtrackRef} src="https://raw.githubusercontent.com/D8v1d777/Bikini/solun/manus-media-assets/public/media/manus/solun-ambient-bed.wav" loop preload="none" />
+        <audio ref={waterRef} src="https://raw.githubusercontent.com/D8v1d777/Bikini/solun/manus-media-assets/public/media/manus/solun-water-texture.wav" loop preload="none" />
       </section>
 
       {/* Featured Products */}

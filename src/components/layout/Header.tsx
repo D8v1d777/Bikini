@@ -6,6 +6,7 @@ import { useWishlist } from '../../context/WishlistContext.tsx';
 const NAV_ITEMS = [
   { path: '/', label: 'HOME' },
   { path: '/collections', label: 'COLLECTIONS' },
+  { path: '/campaign', label: 'CAMPAIGN' },
   { path: '/journal', label: 'JOURNAL' },
   { path: '/about', label: 'ABOUT' }
 ];

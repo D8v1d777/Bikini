@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 
 const manifestUrl = new URL('../src/data/campaign-assets.json', import.meta.url);
+const publicDirectoryUrl = new URL('../public/', import.meta.url);
 
 async function loadAssets() {
   const raw = await readFile(manifestUrl, 'utf8');
@@ -15,13 +16,19 @@ test('campaign archive reserves nine named editorial image slots', async () => {
   assert.equal(new Set(assets.map((asset) => asset.key)).size, assets.length);
 });
 
-test('reserved images use stable WebP destinations and no missing image source', async () => {
+test('ready images resolve to existing WebP files and reserved slots stay empty', async () => {
   const assets = await loadAssets();
 
   for (const asset of assets) {
     assert.match(asset.path, /^\/images\/campaign\/solun\/[a-z0-9-]+\.webp$/);
-    assert.equal(asset.imageSrc, null);
-    assert.equal(asset.status, 'reserved');
+    assert.ok(['ready', 'reserved'].includes(asset.status), `Invalid status for ${asset.key}`);
+
+    if (asset.status === 'ready') {
+      assert.equal(asset.imageSrc, asset.path, `Missing image source for ${asset.key}`);
+      await access(new URL(asset.path.slice(1), publicDirectoryUrl));
+    } else {
+      assert.equal(asset.imageSrc, null, `Reserved slot must not render an image: ${asset.key}`);
+    }
   }
 
   assert.equal(new Set(assets.map((asset) => asset.path)).size, assets.length);

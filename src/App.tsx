@@ -11,6 +11,7 @@ import { Checkout } from './pages/Checkout.tsx';
 import { About } from './pages/About.tsx';
 import { Journal } from './pages/Journal.tsx';
 import { Wishlist } from './pages/Wishlist.tsx';
+import { CampaignArchive } from './pages/CampaignArchive.tsx';
 import { NotFound } from './pages/NotFound.tsx';
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/collections" element={<CollectionsPage />} />
                 <Route path="/collections/:collectionId" element={<CollectionsPage />} />
+                <Route path="/campaign" element={<CampaignArchive />} />
                 <Route path="/product/:id" element={<ProductDetail />} />
                 <Route path="/checkout" element={<Checkout />} />
                 <Route path="/about" element={<About />} />

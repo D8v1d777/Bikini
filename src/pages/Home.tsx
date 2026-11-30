@@ -96,7 +96,7 @@ export function Home() {
           poster="/images/campaign/solun/hero-coastal-green.webp"
           aria-hidden="true"
         >
-          <source src="https://raw.githubusercontent.com/D8v1d777/Bikini/solun/manus-media-assets/public/media/manus/solun-hero-loop.mp4" type="video/mp4" />
+          <source src="https://cdn.jsdelivr.net/gh/D8v1d777/Bikini@acbcef0cc1b987948a2d8eaaaca1afa6574b9362/public/media/manus/solun-hero-loop.mp4" type="video/mp4" />
         </video>
         <video
           className="solun-hero-video solun-hero-video-mobile absolute inset-0 h-full w-full object-cover"
@@ -104,7 +104,7 @@ export function Home() {
           poster="/images/campaign/solun/hero-coastal-green.webp"
           aria-hidden="true"
         >
-          <source src="https://raw.githubusercontent.com/D8v1d777/Bikini/solun/manus-media-assets/public/media/manus/solun-hero-mobile.mp4" type="video/mp4" />
+          <source src="https://cdn.jsdelivr.net/gh/D8v1d777/Bikini@acbcef0cc1b987948a2d8eaaaca1afa6574b9362/public/media/manus/solun-hero-mobile.mp4" type="video/mp4" />
         </video>
         <div className="solun-hero-shade absolute inset-0" aria-hidden="true" />
 
@@ -152,8 +152,8 @@ export function Home() {
             )}
           </span>
         </button>
-        <audio ref={soundtrackRef} src="https://raw.githubusercontent.com/D8v1d777/Bikini/solun/manus-media-assets/public/media/manus/solun-ambient-bed.wav" loop preload="none" />
-        <audio ref={waterRef} src="https://raw.githubusercontent.com/D8v1d777/Bikini/solun/manus-media-assets/public/media/manus/solun-water-texture.wav" loop preload="none" />
+        <audio ref={soundtrackRef} src="https://cdn.jsdelivr.net/gh/D8v1d777/Bikini@acbcef0cc1b987948a2d8eaaaca1afa6574b9362/public/media/manus/solun-ambient-bed.wav" loop preload="none" />
+        <audio ref={waterRef} src="https://cdn.jsdelivr.net/gh/D8v1d777/Bikini@acbcef0cc1b987948a2d8eaaaca1afa6574b9362/public/media/manus/solun-water-texture.wav" loop preload="none" />
       </section>
 
       {/* Featured Products */}

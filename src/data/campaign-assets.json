@@ -16,8 +16,8 @@
     "alt": "Adult model wearing original obsidian architectural swimwear against volcanic basalt forms",
     "aspectRatio": "4 / 5",
     "path": "/images/campaign/solun/monolith-editorial-01.webp",
-    "imageSrc": null,
-    "status": "reserved"
+    "imageSrc": "/images/campaign/solun/monolith-editorial-01.webp",
+    "status": "ready"
   },
   {
     "key": "monolith-detail-01",
@@ -26,8 +26,8 @@
     "alt": "Close editorial study of original obsidian swimwear fabric, seam and strap construction",
     "aspectRatio": "3 / 2",
     "path": "/images/campaign/solun/monolith-detail-01.webp",
-    "imageSrc": null,
-    "status": "reserved"
+    "imageSrc": "/images/campaign/solun/monolith-detail-01.webp",
+    "status": "ready"
   },
   {
     "key": "lumen-editorial-01",
@@ -46,8 +46,8 @@
     "alt": "Macro editorial study of pearl regenerative swimwear textile catching natural coastal light",
     "aspectRatio": "3 / 2",
     "path": "/images/campaign/solun/lumen-detail-01.webp",
-    "imageSrc": null,
-    "status": "reserved"
+    "imageSrc": "/images/campaign/solun/lumen-detail-01.webp",
+    "status": "ready"
   },
   {
     "key": "strata-editorial-01",
@@ -56,8 +56,8 @@
     "alt": "Adult model wearing original terracotta layered architectural swimwear beside warm sedimentary stone",
     "aspectRatio": "4 / 5",
     "path": "/images/campaign/solun/strata-editorial-01.webp",
-    "imageSrc": null,
-    "status": "reserved"
+    "imageSrc": "/images/campaign/solun/strata-editorial-01.webp",
+    "status": "ready"
   },
   {
     "key": "strata-detail-01",
@@ -66,8 +66,8 @@
     "alt": "Close editorial study of terracotta ribbed swimwear layers, folded edges and original construction",
     "aspectRatio": "3 / 2",
     "path": "/images/campaign/solun/strata-detail-01.webp",
-    "imageSrc": null,
-    "status": "reserved"
+    "imageSrc": "/images/campaign/solun/strata-detail-01.webp",
+    "status": "ready"
   },
   {
     "key": "cast-study-01",
@@ -76,8 +76,8 @@
     "alt": "Portrait study of diverse fictional adult SOLUN swimwear campaign models in original designs",
     "aspectRatio": "4 / 3",
     "path": "/images/campaign/solun/cast-study-01.webp",
-    "imageSrc": null,
-    "status": "reserved"
+    "imageSrc": "/images/campaign/solun/cast-study-01.webp",
+    "status": "ready"
   },
   {
     "key": "atelier-process-01",
@@ -86,7 +86,7 @@
     "alt": "Editorial close-up of hands and materials in a swimwear atelier studying fabric and construction",
     "aspectRatio": "3 / 2",
     "path": "/images/campaign/solun/atelier-process-01.webp",
-    "imageSrc": null,
-    "status": "reserved"
+    "imageSrc": "/images/campaign/solun/atelier-process-01.webp",
+    "status": "ready"
   }
 ]

@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { CampaignImageSlot } from '../components/media/CampaignImageSlot.tsx';
 import ShinyText from '../components/motion/ShinyText.tsx';
-import LiquidButton from '../components/ui/LiquidButton.tsx';
+import LiquidButton from '../components/ui/LiquidButton';
 
 const COLLECTION_STUDIES = [
   {
@@ -61,7 +61,7 @@ export function CampaignArchive() {
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-5">
               <LiquidButton
-                className="border-pearl-100/40 bg-transparent text-pearl-50 [--color-foreground:#f7f3ec] [--color-primary:#f7f3ec] [--color-primary-foreground:#1e1e26] [--color-ring:#f7f3ec]"
+                className="border-pearl-100/40 bg-transparent text-pearl-50 [--color-background:transparent] [--color-foreground:#f7f3ec] [--color-primary:#f7f3ec] [--color-primary-foreground:#1e1e26] [--color-ring:#f7f3ec]"
                 onClick={() => navigate('/collections')}
               >
                 Explore the collections

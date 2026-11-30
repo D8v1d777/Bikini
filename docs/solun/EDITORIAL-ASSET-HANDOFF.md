@@ -109,3 +109,8 @@ Supplemental garment-specific candidates (not mapped to the nine archive slots):
 **Important:** The Runway outputs have not passed the required manual garment/anatomy/branding review and have not been downloaded into the repository. The temporary signed image URLs could not be transferred before expiry. Do not mark any manifest record ready, do not use older placeholder or watermarked campaign images as substitutes, and do not merge. Resume by retrieving the original Runway assets from the connected account, exporting individual WebP files, visually reviewing them against `docs/solun/CAMPAIGN-GARMENT-DIRECTION.md`, then updating the nine manifest records only for accepted files.
 
 **Verified deployment commit:** `76de291cc81a0e6401d0e4bdc9fbc2615abb1d71` — static route generation fix. Render build and deploy succeeded.
+
+
+## Asset transfer checkpoint (2026-11-30, late session)
+
+Six of the nine generated Runway campaign candidates have been transferred as individual WebP files to their manifest paths on `solun/editorial-assets`: `campaign-hero-01`, `monolith-editorial-01`, `monolith-detail-01`, `lumen-editorial-01`, `lumen-detail-01`, and `strata-editorial-01`. The files are staged in the repository but **remain unreviewed**. Accordingly, all nine manifest records have been returned to `status: "reserved"` and `imageSrc: null`; the page must not render these candidates until manual review confirms anatomy, garment construction, material fidelity, crop and branding. The remaining candidates are `strata-detail-01`, `cast-study-01`, and `atelier-process-01`. Transfer attempts for the remaining files were blocked by Firecrawl's concurrent-session limit. No change was made to `main` and no merge was performed.

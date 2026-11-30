@@ -83,3 +83,29 @@ The page's nine reserved campaign image slots are tracked in `src/data/campaign-
 All are intentionally `reserved` with `imageSrc: null` until their individual final images pass manual review. When an image is approved, save it at the manifest's existing `path`, then change only that record to `status: "ready"` and set `imageSrc` to that path. Do not rename the stable key or route slot. The component deliberately avoids rendering a nonexistent image URL while the asset is reserved.
 
 Page 2 also uses React Bits `ShinyText` and the verified catalog `LiquidButton` component. Keep motion restrained and preserve reduced-motion behaviour. 21st.dev component retrieval is a separate optional source and requires its connected MCP/API-key setup; do not claim a component was installed unless its source has actually been retrieved and verified.
+
+
+## Generation and preview handoff (2026-11-30)
+
+- The Render editorial preview is deployed from `solun/editorial-assets`: https://solun-editorial-preview.onrender.com/
+- Direct `/campaign/` navigation was previously missing a static entrypoint. `package.json` now runs `node scripts/create-static-route-entries.mjs` after the Vite build; the Render deployment completed successfully and the route returns the campaign archive content.
+- The nine image slots remain intentionally reserved. No signed/temporary image URL was committed and no asset was marked production-ready without a verified repository file.
+- Runway generated the following candidates (task IDs are durable retrieval references in the connected Runway workspace; they are not repository files):
+
+| Slot | Candidate task ID | Status |
+|---|---|---|
+| `campaign-hero-01` | `33420198-6e25-4f85-aff4-d847e1e0df74` | Generated; not transferred/reviewed |
+| `monolith-editorial-01` | `9d57339c-b512-477c-92b1-615edb9c5ffa` | Generated; not transferred/reviewed |
+| `monolith-detail-01` | `0bbed1ca-9c77-41f2-a0b8-c6b9b3d25735` | Generated; not transferred/reviewed |
+| `lumen-editorial-01` | `f75fb92e-c8bd-446b-a64d-622aeb6aa45d` | Generated; not transferred/reviewed |
+| `lumen-detail-01` | `7d072e46-42ff-4700-9f1f-e0569aa56368` | Generated; not transferred/reviewed |
+| `strata-editorial-01` | `fc36e44a-7030-4e6a-81e2-73056d22757d` | Generated; not transferred/reviewed |
+| `strata-detail-01` | `31b0f3be-b487-4162-b69e-cfcc34a1771d` | Generated; not transferred/reviewed |
+| `cast-study-01` | `85bb58ed-fb7c-42f7-b526-791ed1b0dd27` | Generated; not transferred/reviewed |
+| `atelier-process-01` | `ed8d1315-0a81-4a1d-b88b-c156fb484150` | Generated; not transferred/reviewed |
+
+Supplemental garment-specific candidates (not mapped to the nine archive slots): M-02 `44a5f638-7c94-4380-8e58-da22dd784b73`, L-02 `b9a18a17-5760-4794-be3f-629dbc0668b8`, and S-02 `032c7bf5-f667-4e5b-b175-5c092e6b4763`.
+
+**Important:** The Runway outputs have not passed the required manual garment/anatomy/branding review and have not been downloaded into the repository. The temporary signed image URLs could not be transferred before expiry. Do not mark any manifest record ready, do not use older placeholder or watermarked campaign images as substitutes, and do not merge. Resume by retrieving the original Runway assets from the connected account, exporting individual WebP files, visually reviewing them against `docs/solun/CAMPAIGN-GARMENT-DIRECTION.md`, then updating the nine manifest records only for accepted files.
+
+**Verified deployment commit:** `76de291cc81a0e6401d0e4bdc9fbc2615abb1d71` — static route generation fix. Render build and deploy succeeded.

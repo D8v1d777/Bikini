@@ -20,6 +20,7 @@
   justify-content: space-between;
   padding: clamp(1rem, 2.5vw, 2rem);
   overflow: hidden;
+  isolation: isolate;
   background:
     linear-gradient(135deg, transparent 0 49.7%, rgb(62 57 49 / 10%) 49.8% 50.1%, transparent 50.2%),
     radial-gradient(ellipse at 72% 30%, rgb(255 255 255 / 58%), transparent 38%),
@@ -29,7 +30,7 @@
 .campaign-slot__placeholder::before,
 .campaign-slot__placeholder::after {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   content: '';
   pointer-events: none;
 }
@@ -54,6 +55,14 @@
     rgb(56 52 46 / 7%) 40px
   );
   opacity: 0.55;
+}
+
+
+.campaign-slot__index,
+.campaign-slot__mark,
+.campaign-slot__meta {
+  position: relative;
+  z-index: 1;
 }
 
 .campaign-slot__index,

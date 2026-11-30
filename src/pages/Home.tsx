@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/Button.tsx';
 import { COLLECTIONS, getFeaturedProducts } from '../data/brand.ts';
@@ -27,7 +27,38 @@ export function Home() {
   const featuredProducts = getFeaturedProducts().slice(0, 3);
   const soundtrackRef = useRef<HTMLAudioElement>(null);
   const waterRef = useRef<HTMLAudioElement>(null);
+  const desktopVideoRef = useRef<HTMLVideoElement>(null);
+  const mobileVideoRef = useRef<HTMLVideoElement>(null);
   const [soundOn, setSoundOn] = useState(false);
+
+  useEffect(() => {
+    const desktopVideo = desktopVideoRef.current;
+    const mobileVideo = mobileVideoRef.current;
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const syncHeroPlayback = () => {
+      const isMobile = window.matchMedia('(max-width: 767px)').matches;
+      const activeVideo = isMobile ? mobileVideo : desktopVideo;
+      const inactiveVideo = isMobile ? desktopVideo : mobileVideo;
+
+      inactiveVideo?.pause();
+      if (motionPreference.matches) {
+        activeVideo?.pause();
+        return;
+      }
+      if (activeVideo) void activeVideo.play().catch(() => undefined);
+    };
+
+    syncHeroPlayback();
+    window.addEventListener('resize', syncHeroPlayback, { passive: true });
+    motionPreference.addEventListener('change', syncHeroPlayback);
+    return () => {
+      window.removeEventListener('resize', syncHeroPlayback);
+      motionPreference.removeEventListener('change', syncHeroPlayback);
+      desktopVideo?.pause();
+      mobileVideo?.pause();
+    };
+  }, []);
 
   const toggleSound = async () => {
     const soundtrack = soundtrackRef.current;
@@ -62,7 +93,7 @@ export function Home() {
         />
         <video
           className="solun-hero-video solun-hero-video-desktop absolute inset-0 h-full w-full object-cover"
-          autoPlay loop muted playsInline preload="metadata"
+          ref={desktopVideoRef} loop muted playsInline preload="none"
           poster="/images/campaign/solun/hero-coastal-green.webp"
           aria-hidden="true"
         >
@@ -70,7 +101,7 @@ export function Home() {
         </video>
         <video
           className="solun-hero-video solun-hero-video-mobile absolute inset-0 h-full w-full object-cover"
-          autoPlay loop muted playsInline preload="metadata"
+          ref={mobileVideoRef} loop muted playsInline preload="none"
           poster="/images/campaign/solun/hero-coastal-green.webp"
           aria-hidden="true"
         >

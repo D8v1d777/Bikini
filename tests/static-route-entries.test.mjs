@@ -20,3 +20,24 @@ test('build output gets an index entrypoint for the campaign client route', asyn
     await rm(distDir, { recursive: true, force: true });
   }
 });
+
+test('default entrypoints cover existing storefront and product routes', async () => {
+  const distDir = await mkdtemp(join(tmpdir(), 'solun-static-route-map-'));
+
+  try {
+    await writeFile(join(distDir, 'index.html'), '<!doctype html><html></html>', 'utf8');
+    const created = await createStaticRouteEntries({ distDir });
+
+    assert.ok(created.includes('campaign'));
+    assert.ok(created.includes('collections/monolith'));
+    assert.ok(created.includes('product/strata-three'));
+    assert.ok(created.includes('checkout'));
+
+    for (const route of created) {
+      const routeHtml = await readFile(join(distDir, route, 'index.html'), 'utf8');
+      assert.equal(routeHtml, '<!doctype html><html></html>');
+    }
+  } finally {
+    await rm(distDir, { recursive: true, force: true });
+  }
+});

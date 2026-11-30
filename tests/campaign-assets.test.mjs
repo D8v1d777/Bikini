@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const manifestUrl = new URL('../src/data/campaign-assets.json', import.meta.url);
-const pendingPrefix = '/images/campaign/solun/';
 
 async function loadAssets() {
   const raw = await readFile(manifestUrl, 'utf8');

@@ -1,40 +1,10 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/Button.tsx';
-import { COLLECTIONS, getFeaturedProducts, BRAND_NAME, BRAND_TAGLINE } from '../data/brand.ts';
+import { COLLECTIONS, getFeaturedProducts } from '../data/brand.ts';
 import type { Collection, Product } from '../types/index.ts';
 
 const CAMPAIGN_CAST_IMAGE = 'https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3-pro-image/images/9e49a7b5-7f34-42f6-a4df-62207e64e668/74ecbeb9-50ca-4054-a7a5-3ae173779917/Original_fictional_fashion_campaign_cast_of_four_visibly_adu.png?_jwt=eyJrZXlIYXNoIjoiMTY3MjA1ZWVmNmQ3YWEwZiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NTc3Nzc3NH0.6eqyF08WNrkCdptx916jchn-yd3vKFhg6CFeuIEOyeY';
-
-const HERO_SLIDES = [
-  {
-    id: 'slide-1',
-    image: '/images/campaign/solun/hero-pool-closeup.webp',
-    alt: 'SOLUN Monolith collection — model in obsidian bikini against basalt formations',
-    headline: 'CARVED FROM SHADOW',
-    subtext: 'The Monolith Collection',
-    cta: 'EXPLORE MONOLITH',
-    href: '/collections/monolith'
-  },
-  {
-    id: 'slide-2',
-    image: '/images/campaign/solun/hero-coastal-green.webp',
-    alt: 'SOLUN Lumen collection — model in pearlescent bikini at water\'s edge',
-    headline: 'LIGHT AS STRUCTURE',
-    subtext: 'The Lumen Collection',
-    cta: 'EXPLORE LUMEN',
-    href: '/collections/lumen'
-  },
-  {
-    id: 'slide-3',
-    image: '/images/campaign/solun/hero-campaign-grid.webp',
-    alt: 'SOLUN Strata collection — model in layered terracotta bikini against sedimentary cliffs',
-    headline: 'SEDIMENTARY LOGIC',
-    subtext: 'The Strata Collection',
-    cta: 'EXPLORE STRATA',
-    href: '/collections/strata'
-  }
-];
 
 const CAMPAIGN_STUDIES = [
   {

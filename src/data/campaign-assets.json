@@ -6,8 +6,8 @@
     "alt": "SOLUN campaign opening image: architectural coastal landscape with adult swimwear campaign subject",
     "aspectRatio": "16 / 9",
     "path": "/images/campaign/solun/campaign-hero-01.webp",
-    "imageSrc": "/images/campaign/solun/campaign-hero-01.webp",
-    "status": "ready"
+    "imageSrc": null,
+    "status": "reserved"
   },
   {
     "key": "monolith-editorial-01",
@@ -16,8 +16,8 @@
     "alt": "Adult model wearing original obsidian architectural swimwear against volcanic basalt forms",
     "aspectRatio": "4 / 5",
     "path": "/images/campaign/solun/monolith-editorial-01.webp",
-    "imageSrc": "/images/campaign/solun/monolith-editorial-01.webp",
-    "status": "ready"
+    "imageSrc": null,
+    "status": "reserved"
   },
   {
     "key": "monolith-detail-01",
@@ -26,8 +26,8 @@
     "alt": "Close editorial study of original obsidian swimwear fabric, seam and strap construction",
     "aspectRatio": "3 / 2",
     "path": "/images/campaign/solun/monolith-detail-01.webp",
-    "imageSrc": "/images/campaign/solun/monolith-detail-01.webp",
-    "status": "ready"
+    "imageSrc": null,
+    "status": "reserved"
   },
   {
     "key": "lumen-editorial-01",
@@ -36,8 +36,8 @@
     "alt": "Adult model wearing original pearl-toned architectural swimwear in bright coastal light",
     "aspectRatio": "4 / 5",
     "path": "/images/campaign/solun/lumen-editorial-01.webp",
-    "imageSrc": "/images/campaign/solun/lumen-editorial-01.webp",
-    "status": "ready"
+    "imageSrc": null,
+    "status": "reserved"
   },
   {
     "key": "lumen-detail-01",
@@ -46,8 +46,8 @@
     "alt": "Macro editorial study of pearl regenerative swimwear textile catching natural coastal light",
     "aspectRatio": "3 / 2",
     "path": "/images/campaign/solun/lumen-detail-01.webp",
-    "imageSrc": "/images/campaign/solun/lumen-detail-01.webp",
-    "status": "ready"
+    "imageSrc": null,
+    "status": "reserved"
   },
   {
     "key": "strata-editorial-01",
@@ -56,8 +56,8 @@
     "alt": "Adult model wearing original terracotta layered architectural swimwear beside warm sedimentary stone",
     "aspectRatio": "4 / 5",
     "path": "/images/campaign/solun/strata-editorial-01.webp",
-    "imageSrc": "/images/campaign/solun/strata-editorial-01.webp",
-    "status": "ready"
+    "imageSrc": null,
+    "status": "reserved"
   },
   {
     "key": "strata-detail-01",

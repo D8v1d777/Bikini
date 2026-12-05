@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: solun-frontend
+    name: solun-bikini
     runtime: node
     buildCommand: npm ci && npm run build
     startCommand: npx serve -s dist

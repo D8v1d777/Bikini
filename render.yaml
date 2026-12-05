@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: solun-frontend
+    runtime: node
+    buildCommand: npm ci && npm run build
+    startCommand: npx serve -s dist
+    env: node
+    nodeVersion: 20
+    publishDir: dist
+    autoDeploy: true
+    branch: main

@@ -94,6 +94,15 @@
   --color-teal-800: #245063;
   --color-teal-900: #224253;
   --color-teal-950: #152630;
+
+  /* Neutral palette for components */
+  --color-background: var(--collection-bg);
+  --color-foreground: var(--collection-text-primary);
+  --color-muted-foreground: var(--collection-text-muted);
+  --color-surface-card: var(--collection-surface);
+  --color-slice-base: var(--collection-bg);
+  --color-accent: var(--collection-accent);
+  --color-ring: var(--collection-accent);
 }
 
 * {
@@ -216,7 +225,8 @@ body {
   }
 
   .focus-visible-ring {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    outline: none;
+    box-shadow: 0 0 0 2px var(--collection-surface), 0 0 0 4px var(--collection-accent);
   }
 
   .transition-collection {

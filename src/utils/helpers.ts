@@ -41,3 +41,11 @@ export function getInitials(name: string): string {
     .toUpperCase()
     .slice(0, 2);
 }
+
+/**
+ * Class names utility (Tailwind CSS 4 compatible)
+ * Merges and conditionally applies class names
+ */
+export function cn(...classes: (string | undefined | false | null)[]): string {
+  return classes.filter(Boolean).join(' ');
+}

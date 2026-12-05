@@ -1,0 +1,536 @@
+@layer utilities {
+  /* ==========================================================================
+     COMPONENT UTILITIES — Collection-aware, chrome-detailed
+     ========================================================================== */
+
+  /* --------------------------------------------------------------------------
+     CARDS
+     -------------------------------------------------------------------------- */
+  .solun-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--chrome-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: transform var(--duration-smooth) var(--ease-out-expo),
+      box-shadow var(--duration-smooth) var(--ease-out-expo),
+      border-color var(--duration-base) var(--ease-out);
+  }
+
+  .solun-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--chrome-highlight);
+  }
+
+  .solun-card:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-lg), 0 0 0 3px var(--interactive-focus);
+  }
+
+  /* --------------------------------------------------------------------------
+     PANELS
+     -------------------------------------------------------------------------- */
+  .solun-panel {
+    background-color: var(--surface-panel);
+    border: 1px solid var(--chrome-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .solun-panel-elevated {
+    background-color: var(--surface-card);
+    border: 1px solid var(--chrome-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+  }
+
+  /* --------------------------------------------------------------------------
+     BUTTONS
+     -------------------------------------------------------------------------- */
+  .solun-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--duration-base) var(--ease-out);
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .solun-button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--interactive-focus);
+  }
+
+  .solun-button-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--duration-base) var(--ease-out);
+    white-space: nowrap;
+    user-select: none;
+    height: var(--btn-height-md);
+    padding: 0 var(--space-6);
+    background: var(--collection-accent);
+    color: var(--collection-surface);
+    border: 1px solid var(--collection-accent);
+  }
+
+  .solun-button-primary:hover {
+    background: var(--collection-accent-hover);
+    border-color: var(--collection-accent-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md), 0 0 0 1px var(--chrome-highlight);
+  }
+
+  .solun-button-primary:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .solun-button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--duration-base) var(--ease-out);
+    white-space: nowrap;
+    user-select: none;
+    height: var(--btn-height-md);
+    padding: 0 var(--space-6);
+    background: var(--surface-card);
+    color: var(--collection-text-primary);
+    border: 1px solid var(--chrome-border);
+  }
+
+  .solun-button-secondary:hover {
+    background: var(--interactive-hover);
+    border-color: var(--chrome-highlight);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .solun-button-secondary:active {
+    transform: translateY(0);
+    background: var(--interactive-active);
+  }
+
+  .solun-button-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--duration-base) var(--ease-out);
+    white-space: nowrap;
+    user-select: none;
+    height: var(--btn-height-md);
+    padding: 0 var(--space-5);
+    background: transparent;
+    color: var(--collection-text-secondary);
+    border: 1px solid transparent;
+  }
+
+  .solun-button-ghost:hover {
+    background: var(--interactive-hover);
+    color: var(--collection-text-primary);
+  }
+
+  .solun-button-ghost:active {
+    background: var(--interactive-active);
+  }
+
+  .solun-button-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--duration-base) var(--ease-out);
+    white-space: nowrap;
+    user-select: none;
+    height: var(--btn-height-md);
+    padding: 0 var(--space-6);
+    background: transparent;
+    color: var(--collection-accent);
+    border: 1px solid var(--collection-accent);
+  }
+
+  .solun-button-outline:hover {
+    background: var(--collection-accent-subtle);
+    border-color: var(--collection-accent-hover);
+    color: var(--collection-accent-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .solun-button-outline:active {
+    transform: translateY(0);
+    background: var(--interactive-active);
+  }
+
+  /* Button size variants */
+  .solun-button-sm {
+    height: var(--btn-height-sm);
+    padding: 0 var(--space-4);
+    font-size: var(--text-ui-sm);
+  }
+
+  .solun-button-lg {
+    height: var(--btn-height-lg);
+    padding: 0 var(--space-8);
+    font-size: var(--text-ui-lg);
+  }
+
+  /* --------------------------------------------------------------------------
+     FORM INPUTS
+     -------------------------------------------------------------------------- */
+  .solun-input {
+    width: 100%;
+    height: var(--btn-height-md);
+    padding: 0 var(--space-4);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    color: var(--collection-text-primary);
+    background-color: var(--surface-panel);
+    border: 1px solid var(--chrome-border);
+    border-radius: var(--radius-md);
+    transition: border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .solun-input::placeholder {
+    color: var(--collection-text-muted);
+  }
+
+  .solun-input:hover {
+    border-color: var(--chrome-highlight);
+  }
+
+  .solun-input:focus {
+    outline: none;
+    border-color: var(--interactive-focus);
+    box-shadow: 0 0 0 3px var(--collection-glow);
+    background-color: var(--surface-card);
+  }
+
+  .solun-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .solun-input-error {
+    border-color: var(--solun-coral-500);
+  }
+
+  .solun-input-error:focus {
+    box-shadow: 0 0 0 3px rgba(190, 45, 28, 0.2);
+  }
+
+  /* --------------------------------------------------------------------------
+     CHROME DETAILING
+     -------------------------------------------------------------------------- */
+  .chrome-edge {
+    position: relative;
+  }
+
+  .chrome-edge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--chrome-bevel);
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  .chrome-border {
+    border: 1px solid var(--chrome-border);
+  }
+
+  .chrome-border:hover {
+    border-color: var(--chrome-highlight);
+  }
+
+  .chrome-gradient {
+    background: var(--chrome-gradient);
+  }
+
+  /* --------------------------------------------------------------------------
+     GLASSMORPHISM
+     -------------------------------------------------------------------------- */
+  .glass-surface {
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+  }
+
+  .glass-surface-strong {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+  }
+
+  /* --------------------------------------------------------------------------
+     ENTRANCE ANIMATIONS
+     -------------------------------------------------------------------------- */
+  .entrance-fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: entrance-fade-up var(--duration-slower) var(--ease-out-expo) forwards;
+  }
+
+  .entrance-scale-in {
+    opacity: 0;
+    transform: scale(0.96);
+    animation: entrance-scale-in var(--duration-smooth) var(--ease-out-expo) forwards;
+  }
+
+  .entrance-slide-in-left {
+    opacity: 0;
+    transform: translateX(-32px);
+    animation: entrance-slide-in var(--duration-smooth) var(--ease-out-expo) forwards;
+  }
+
+  .entrance-slide-in-right {
+    opacity: 0;
+    transform: translateX(32px);
+    animation: entrance-slide-in var(--duration-smooth) var(--ease-out-expo) forwards;
+  }
+
+  @keyframes entrance-fade-up {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes entrance-scale-in {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes entrance-slide-in {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in var(--duration-base) var(--ease-out) forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right var(--duration-base) var(--ease-out) forwards;
+  }
+
+  @keyframes slide-down {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-down {
+    animation: slide-down var(--duration-base) var(--ease-out) forwards;
+  }
+
+  @keyframes bounce-subtle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  .animate-bounce-subtle {
+    animation: bounce-subtle 1.5s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-bounce-subtle {
+      animation: none;
+    }
+  }
+
+  /* Stagger children */
+  .stagger-children > * {
+    opacity: 0;
+    animation: entrance-fade-up var(--duration-slower) var(--ease-out-expo) forwards;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: calc(var(--entrance-delay-section) + 0 * var(--stagger-card)); }
+  .stagger-children > *:nth-child(2) { animation-delay: calc(var(--entrance-delay-section) + 1 * var(--stagger-card)); }
+  .stagger-children > *:nth-child(3) { animation-delay: calc(var(--entrance-delay-section) + 2 * var(--stagger-card)); }
+  .stagger-children > *:nth-child(4) { animation-delay: calc(var(--entrance-delay-section) + 3 * var(--stagger-card)); }
+  .stagger-children > *:nth-child(5) { animation-delay: calc(var(--entrance-delay-section) + 4 * var(--stagger-card)); }
+  .stagger-children > *:nth-child(6) { animation-delay: calc(var(--entrance-delay-section) + 5 * var(--stagger-card)); }
+  .stagger-children > *:nth-child(7) { animation-delay: calc(var(--entrance-delay-section) + 6 * var(--stagger-card)); }
+  .stagger-children > *:nth-child(8) { animation-delay: calc(var(--entrance-delay-section) + 7 * var(--stagger-card)); }
+
+  /* Section-level stagger */
+  .stagger-section > * {
+    opacity: 0;
+    animation: entrance-fade-up var(--duration-slower) var(--ease-out-expo) forwards;
+  }
+
+  .stagger-section > *:nth-child(1) { animation-delay: calc(var(--entrance-delay-section) + 0 * var(--stagger-section)); }
+  .stagger-section > *:nth-child(2) { animation-delay: calc(var(--entrance-delay-section) + 1 * var(--stagger-section)); }
+  .stagger-section > *:nth-child(3) { animation-delay: calc(var(--entrance-delay-section) + 2 * var(--stagger-section)); }
+  .stagger-section > *:nth-child(4) { animation-delay: calc(var(--entrance-delay-section) + 3 * var(--stagger-section)); }
+
+  /* --------------------------------------------------------------------------
+     SCROLL REVEAL (IntersectionObserver-driven via JS)
+     -------------------------------------------------------------------------- */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity var(--duration-slower) var(--ease-out-expo),
+      transform var(--duration-slower) var(--ease-out-expo);
+  }
+
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* --------------------------------------------------------------------------
+     PARALLAX DEPTH HELPERS
+     -------------------------------------------------------------------------- */
+  .parallax-depth-1 { --parallax-factor: var(--parallax-depth-1); }
+  .parallax-depth-2 { --parallax-factor: var(--parallax-depth-2); }
+  .parallax-depth-3 { --parallax-factor: var(--parallax-depth-3); }
+
+  /* --------------------------------------------------------------------------
+     CONTAINER UTILITIES
+     -------------------------------------------------------------------------- */
+  .container-narrow { max-width: var(--container-narrow); }
+  .container-standard { max-width: var(--container-standard); }
+  .container-wide { max-width: var(--container-wide); }
+
+  /* --------------------------------------------------------------------------
+     ASPECT RATIO HELPERS
+     -------------------------------------------------------------------------- */
+  .aspect-hero { aspect-ratio: var(--card-aspect-hero); }
+  .aspect-product { aspect-ratio: var(--card-aspect-product); }
+  .aspect-editorial { aspect-ratio: var(--card-aspect-editorial); }
+  .aspect-gallery-main { aspect-ratio: var(--gallery-main-ratio); }
+  .aspect-gallery-thumb { aspect-ratio: var(--gallery-thumb-ratio); }
+
+  /* --------------------------------------------------------------------------
+     THUMBNAIL SIZES
+     -------------------------------------------------------------------------- */
+  .thumb-sm { width: var(--thumb-sm); height: var(--thumb-sm); }
+  .thumb-md { width: var(--thumb-md); height: var(--thumb-md); }
+  .thumb-lg { width: var(--thumb-lg); height: var(--thumb-lg); }
+
+  /* --------------------------------------------------------------------------
+     HERO DIMENSIONS
+     -------------------------------------------------------------------------- */
+  .hero-min-height { min-height: var(--hero-min-height); }
+  .hero-padding { padding: var(--hero-padding); }
+
+  /* --------------------------------------------------------------------------
+     INTERACTIVE STATES
+     -------------------------------------------------------------------------- */
+  .interactive-hover {
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .interactive-hover:hover {
+    background-color: var(--interactive-hover);
+  }
+
+  .interactive-active:active {
+    background-color: var(--interactive-active);
+    transform: scale(0.98);
+  }
+
+  /* Focus visible ring using collection accent */
+  .focus-ring {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--collection-surface), 0 0 0 4px var(--collection-accent);
+  }
+
+  /* --------------------------------------------------------------------------
+     REDUCED MOTION RESPECT
+     -------------------------------------------------------------------------- */
+  @media (prefers-reduced-motion: reduce) {
+    .entrance-fade-up,
+    .entrance-scale-in,
+    .entrance-slide-in-left,
+    .entrance-slide-in-right,
+    .stagger-children > *,
+    .stagger-section > * {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .reveal-on-scroll {
+      transition: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .solun-button,
+    .solun-input,
+    .interactive-hover,
+    .interactive-active {
+      transition: none;
+    }
+  }
+}

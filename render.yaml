@@ -3,7 +3,7 @@ services:
     name: solun-bikini
     runtime: node
     buildCommand: npm ci && npm run build
-    startCommand: npx serve -s dist
+    startCommand: serve -s dist -l 10000
     env: node
     nodeVersion: 20
     publishDir: dist
